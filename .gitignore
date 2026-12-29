@@ -19,3 +19,6 @@
 !install.sh
 !AGENTS.md
 !CLAUDE.md
+!.github/
+!.github/workflows/
+!.github/workflows/ci.yml
