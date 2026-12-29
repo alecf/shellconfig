@@ -43,7 +43,11 @@ echo "📝 Checking out dotfiles..."
 if ! config checkout 2>/dev/null; then
     echo "⚠️  Backing up pre-existing dotfiles..."
     mkdir -p "$HOME/.dotfiles-backup"
-    config checkout 2>&1 | grep -E "\s+\." | awk '{print $1}' | xargs -I{} mv {} "$HOME/.dotfiles-backup/{}" 2>/dev/null || true
+    # git lists each conflicting file on its own tab-indented line
+    config checkout 2>&1 | sed -n 's/^\t//p' | while IFS= read -r file; do
+        mkdir -p "$HOME/.dotfiles-backup/$(dirname "$file")"
+        mv "$HOME/$file" "$HOME/.dotfiles-backup/$file"
+    done
     echo "   Backed up conflicting files to ~/.dotfiles-backup/"
     config checkout
 fi
